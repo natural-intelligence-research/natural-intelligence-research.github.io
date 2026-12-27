@@ -118,6 +118,7 @@ dd {
 }
 
 .site-content {
+  padding-inline: var(--space-lg);
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
   word-wrap: break-word;
@@ -189,10 +190,6 @@ dd {
 /* ==========================================================================
    Shared Content Utilities
    ========================================================================== */
-.title-header {
-  padding: 0 var(--space-lg);
-}
-
 .title-header > :is(h1, h2) {
   margin: var(--space-lg) 0 var(--space-md);
   padding-bottom: 0.3em;
@@ -202,7 +199,7 @@ dd {
 }
 
 .contents-box {
-  padding: var(--space-md) var(--space-lg);
+  padding-block: var(--space-md);
 }
 
 .contents-box p {
@@ -230,7 +227,7 @@ dd {
    Hero Section
    ========================================================================== */
 .hero-area {
-  width: 100%;
+  margin-inline: calc(-1 * var(--space-lg));
   background: url("{{ '/assets/images/hero-bg.jpg' | relative_url }}") center / cover no-repeat;
   position: relative;
   display: flex;
@@ -289,16 +286,15 @@ dd {
   margin: 0 0 var(--space-md);
 }
 
-.work__content {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: var(--space-lg);
+.work__media {
+  margin-block-start: var(--space-lg);
+  margin-inline: calc(-1 * var(--space-lg));
 }
 
 .work__gallery {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
 }
 
 .work__gallery img {
@@ -309,8 +305,8 @@ dd {
   height: auto;
 }
 
-.work__video {
-  margin-top: var(--space-sm);
+.work__gallery + .work__video {
+  margin-block-start: var(--space-xs);
 }
 
 .work__video iframe {
@@ -323,12 +319,6 @@ dd {
 .work-metadata {
   font-size: var(--font-size-sm);
   margin: 0;
-}
-
-@media (max-width: $breakpoint-stacked-layout) {
-  .work__content {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 .work-metadata__item {
@@ -435,6 +425,6 @@ dd {
 }
 
 .footer p {
-  padding: var(--space-lg) 0;
+  padding: var(--space-lg);
   margin: 0;
 }
