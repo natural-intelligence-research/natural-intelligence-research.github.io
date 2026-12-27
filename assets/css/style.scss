@@ -36,7 +36,6 @@ $breakpoint-stacked-layout: 768px;
 
   /* Layout & Dimensions */
   --header-logo-height: 40px;
-  --works-img-height: 400px;
   --transition-speed: 0.2s;
 }
 
@@ -119,6 +118,7 @@ dd {
 }
 
 .site-content {
+  padding-inline: var(--space-lg);
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
   word-wrap: break-word;
@@ -190,10 +190,6 @@ dd {
 /* ==========================================================================
    Shared Content Utilities
    ========================================================================== */
-.title-header {
-  padding: 0 var(--space-lg);
-}
-
 .title-header > :is(h1, h2) {
   margin: var(--space-lg) 0 var(--space-md);
   padding-bottom: 0.3em;
@@ -203,7 +199,7 @@ dd {
 }
 
 .contents-box {
-  padding: var(--space-md) var(--space-lg);
+  padding-block: var(--space-md);
 }
 
 .contents-box p {
@@ -231,7 +227,7 @@ dd {
    Hero Section
    ========================================================================== */
 .hero-area {
-  width: 100%;
+  margin-inline: calc(-1 * var(--space-lg));
   background: url("{{ '/assets/images/hero-bg.jpg' | relative_url }}") center / cover no-repeat;
   position: relative;
   display: flex;
@@ -276,50 +272,103 @@ dd {
    Works Section
    ========================================================================== */
 .work {
-  display: flex;
-  flex-wrap: wrap;
+  padding: var(--space-lg) 0;
 }
 
-.work__summary,
-.work__details,
-.work__image {
-  width: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-/* PC表示時のみ order を変更 */
-@media (min-width: ($breakpoint-stacked-layout + 1px)) {
-  .work__details { order: 4; }
-  .work__image--primary { order: 2; }
-  .work__image--secondary { order: 3; }
-}
-
-@media (max-width: $breakpoint-stacked-layout) {
-  .work__summary,
-  .work__details,
-  .work__image {
-    width: 100%;
-  }
+.work + .work {
+  margin-top: var(--space-lg);
 }
 
 .work__title {
   font-size: var(--font-size-lg);
   line-height: 1.25;
   color: var(--color-text);
-  margin: 1em var(--space-lg);
+  margin: 0 0 var(--space-md);
+}
+
+.work__gallery,
+.work__video {
+  margin-inline: calc(-1 * var(--space-lg));
+}
+
+.work__gallery {
+  margin-block-start: var(--space-lg);
+}
+
+.work__gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+}
+
+.work__gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.work__gallery + .work__video {
+  margin-block-start: var(--space-xs);
+}
+
+.work__video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+@media (min-width: ($breakpoint-stacked-layout + 1px)) {
+  .work {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    row-gap: var(--space-md);
+  }
+
+  .work__header {
+    grid-column: 1 / -1;
+  }
+
+  .work__header .work__title {
+    margin-block-end: 0;
+  }
+
+  .work__text {
+    grid-area: 2 / 1;
+    padding-inline-end: var(--space-lg);
+  }
+
+  .work__video {
+    grid-area: 2 / 2;
+    margin-inline-start: calc(var(--space-xs) / 2);
+  }
+
+  .work__gallery + .work__video {
+    margin-block-start: 0;
+  }
+
+  .work__gallery {
+    grid-area: 3 / 1 / auto / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block-start: 0;
+  }
+
+  .work__gallery img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
 }
 
 .work-metadata {
   font-size: var(--font-size-sm);
-  margin: var(--space-md) var(--space-lg);
-  width: calc(100% - (var(--space-lg) * 2));
+  margin: 0;
 }
 
 .work-metadata__item {
   display: grid;
-  grid-template-columns: 12em minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: var(--space-sm);
   padding: 3px 0;
 }
 
@@ -354,14 +403,6 @@ dd {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-.work img {
-  max-width: 100%;
-  background-color: var(--color-bg-white);
-  height: var(--works-img-height);
-  object-fit: cover;
-  display: block;
 }
 
 /* ==========================================================================
@@ -428,6 +469,6 @@ dd {
 }
 
 .footer p {
-  padding: var(--space-lg) 0;
+  padding: var(--space-lg);
   margin: 0;
 }
