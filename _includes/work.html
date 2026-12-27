@@ -1,48 +1,49 @@
 {% assign heading_level = include.heading_level | default: 3 %}
 {% assign work_id = work.title | slugify %}
 <article class="work" aria-labelledby="{{ work_id }}">
-  <header>
+  <header class="work__header">
     <h{{ heading_level }} class="work__title" id="{{ work_id }}">{{ work.title }}</h{{ heading_level }}>
   </header>
 
-  {% assign metadata = work.basic | concat: work.detail %}
-  <dl class="work-metadata">
-    {% for item in metadata %}
-    <div class="work-metadata__item">
-      <dt>{{ item.label }}</dt>
-      <dd>
-        <ul class="work-metadata__values">
-          {% for value in item.value %}
-          <li>{{ value }}</li>
-          {% endfor %}
-        </ul>
-      </dd>
-    </div>
-    {% endfor %}
-  </dl>
+  <div class="work__text">
 
-  <div class="work__media">
-    <div class="work__gallery">
-      {% for image in work.images %}
-      <img
-        src="{{ image | relative_url }}"
-        alt="{{ work.title | escape }} fig. {{ forloop.index }}"
-        loading="lazy"
-      />
+    {% assign metadata = work.basic | concat: work.detail %}
+    <dl class="work-metadata">
+      {% for item in metadata %}
+      <div class="work-metadata__item">
+        <dt>{{ item.label }}</dt>
+        <dd>
+          <ul class="work-metadata__values">
+            {% for value in item.value %}
+            <li>{{ value }}</li>
+            {% endfor %}
+          </ul>
+        </dd>
+      </div>
       {% endfor %}
-    </div>
-
-    {% if work.youtube and work.youtube != empty %}
-    {% assign video_id = work.youtube | split: 'v=' | last | split: '&' | first %}
-    <div class="work__video">
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/{{ video_id | escape }}"
-        title="{{ work.title | escape }} — Video"
-        loading="lazy"
-        allow="encrypted-media; picture-in-picture"
-        allowfullscreen
-      ></iframe>
-    </div>
-    {% endif %}
+    </dl>
   </div>
+
+  <div class="work__gallery">
+    {% for image in work.images %}
+    <img
+      src="{{ image | relative_url }}"
+      alt="{{ work.title | escape }} fig. {{ forloop.index }}"
+      loading="lazy"
+    />
+    {% endfor %}
+  </div>
+
+  {% if work.youtube and work.youtube != empty %}
+  {% assign video_id = work.youtube | split: 'v=' | last | split: '&' | first %}
+  <div class="work__video">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/{{ video_id | escape }}"
+      title="{{ work.title | escape }} — Video"
+      loading="lazy"
+      allow="encrypted-media; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  </div>
+  {% endif %}
 </article>
