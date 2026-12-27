@@ -1,30 +1,14 @@
-<article class="work">
-  <div class="work__summary">
-    {% assign heading_level = include.heading_level | default: 3 %}
-    <h{{ heading_level }} class="work__title">{{ work.title }}</h{{ heading_level }}>
-    <dl class="work-metadata">
-      {% for item in work.basic %}
-      <div class="work-metadata__item">
-        <dt>{{ item.label }}</dt>
-        <dd>
-          <ul class="work-metadata__values">
-            {% for value in item.value %}
-            <li>{{ value }}</li>
-            {% endfor %}
-          </ul>
-        </dd>
-      </div>
-      {% endfor %}
-      <div class="work-metadata__item">
-        <dt><span class="visually-hidden">Video</span></dt>
-        <dd><a href="{{ work.youtube }}">video</a></dd>
-      </div>
-    </dl>
-  </div>
+{% assign heading_level = include.heading_level | default: 3 %}
+{% assign work_id = work.title | slugify %}
+<article class="work" aria-labelledby="{{ work_id }}">
+  <header>
+    <h{{ heading_level }} class="work__title" id="{{ work_id }}">{{ work.title }}</h{{ heading_level }}>
+  </header>
 
-  <div class="work__details">
+  <div class="work__content">
+    {% assign metadata = work.basic | concat: work.detail %}
     <dl class="work-metadata">
-      {% for item in work.detail %}
+      {% for item in metadata %}
       <div class="work-metadata__item">
         <dt>{{ item.label }}</dt>
         <dd>
@@ -37,13 +21,30 @@
       </div>
       {% endfor %}
     </dl>
-  </div>
 
-  <div class="work__image work__image--primary">
-    <img src="{{ work.images[0] | relative_url }}" alt="{{ work.title }} fig. 1" />
-  </div>
+    <div class="work__media">
+      <div class="work__gallery">
+        {% for image in work.images %}
+        <img
+          src="{{ image | relative_url }}"
+          alt="{{ work.title | escape }} fig. {{ forloop.index }}"
+          loading="lazy"
+        />
+        {% endfor %}
+      </div>
 
-  <div class="work__image work__image--secondary">
-    <img src="{{ work.images[1] | relative_url }}" alt="{{ work.title }} fig. 2" />
+      {% if work.youtube and work.youtube != empty %}
+      {% assign video_id = work.youtube | split: 'v=' | last | split: '&' | first %}
+      <div class="work__video">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/{{ video_id | escape }}"
+          title="{{ work.title | escape }} — Video"
+          loading="lazy"
+          allow="encrypted-media; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      {% endif %}
+    </div>
   </div>
 </article>
